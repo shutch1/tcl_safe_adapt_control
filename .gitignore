@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Packaging
+build/
+dist/
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Generated simulation artifacts
+results/
+archive/
+*.npz
+*.pkl
+*.mat
+
+# Generated figures at repository root
+/*.png
+/*.pdf
+
+# Private manuscript materials
+paper/
+docs/paper/
+manuscript/
+*.tex
+*.bib
+
+# Local environment
+.env
+.DS_Store
+Thumbs.db

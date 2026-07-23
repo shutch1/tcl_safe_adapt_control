@@ -1,0 +1,24 @@
+# Example demo configuration for future script entry points.
+# The legacy scripts currently keep many parameters as constants; this file
+# documents the intended public configuration surface.
+
+time_inc_seconds: 30
+num_groups: 3
+num_steps: 15000
+num_trials: 50
+seed: 5
+controlled_ratio: 0.5
+voltage:
+  enforce: true
+  v_min: 0.95
+  v_max: 1.05
+thermal:
+  resistance: 2.0
+  capacitance: 2.0
+  cop: 2.5
+  electric_power_kw: 10.0
+adaptation:
+  lambda: 10.0
+  eta: 1.0
+  explore_duration: 1500
+  skip_step: 50
