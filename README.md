@@ -8,7 +8,7 @@ The central problem is practical: an aggregator wants to coordinate many air-con
 
 Thermostatically controlled loads can shift electrical consumption because they store energy thermally, but large coordinated changes in TCL power can create distribution-network violations. This project studies a safe adaptive controller that:
 
-- represents a heterogeneous TCL population through a cluster-based aggregate model;
+- represents a TCL population through a cluster-based aggregate model;
 - enforces comfort, voltage, and line-flow constraints as chance constraints;
 - updates aggregate TCL dynamics online with regularized least-squares estimates;
 - selects policies through a covariance-domain optimization that balances learning, performance, and safety;
@@ -42,7 +42,7 @@ After the initial exploration phase, policy suboptimality decreases as the contr
 
 ![Ambient temperature and load profile](docs/figures/ambient_load.png)
 
-The simulations use time-varying ambient temperature and non-participating load profiles, so the controller is evaluated under changing operating conditions rather than a static toy example.
+The simulations use real ambient temperature and non-participating load profiles, so the controller is evaluated under realistic operating conditions rather than a static toy example.
 
 ## What is included
 
@@ -50,7 +50,6 @@ The simulations use time-varying ambient temperature and non-participating load 
 - IEEE 123-bus CSV loading utilities and bundled small network data.
 - Result serialization helpers for simulation bundles.
 - Plotting utilities for voltage, power, thermal, and learning summaries.
-- Legacy experiment scripts under `scripts/legacy/` for traceability.
 - Selected figures in `docs/figures/` for quick visual inspection.
 
 ## Engineering Highlights
@@ -108,17 +107,10 @@ The original research scripts are retained under `scripts/legacy/` for traceabil
 
 ```text
 src/tcl_safe_adapt/      Python package
-scripts/                 Executable scripts and legacy experiments
+scripts/                 Executable scripts
 configs/                 Example experiment configuration files
 data/processed/          Small processed input series
 docs/figures/            Selected generated figures for documentation
 notebooks/               Analysis notebooks retained for review
-tests/                   Lightweight regression and smoke tests
 ```
-
-## Notes on Artifacts
-
-The original working folder contained many generated plots, cached files, and roughly 30 GB of simulation results. Those files are excluded here by design so the repository remains suitable for GitHub.
-
-Manuscript source files and private paper drafts are also excluded intentionally. Keep any non-public paper materials outside the tracked repository, or under an ignored local folder such as `paper/`, `docs/paper/`, or `manuscript/`.
 
