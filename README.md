@@ -1,6 +1,6 @@
 # TCL Safe Adaptive Control
 
-This repository contains simulation code for safe adaptive control of thermostatically controlled loads (TCLs) subject to distribution-grid operating constraints. The project grew out of research experiments on learning-based demand-side control and has been reorganized into a Python package with scripts, configs, plotting utilities, and reproducible example assets.
+This repository contains simulation code for safe adaptive control of thermostatically controlled loads (TCLs) subject to distribution-grid operating constraints. The project grew out of research experiments on learning-based demand-side control and has been reorganized into reusable Python modules with scripts, plotting utilities, and reproducible example assets.
 
 The central problem is practical: an aggregator wants to coordinate many air-conditioner-like loads as a flexible grid resource, but it does not know the exact aggregate thermal dynamics in advance. The controller must learn those dynamics online while keeping customer temperatures, nodal voltages, and line powers within operating limits throughout the learning process.
 
@@ -46,7 +46,7 @@ The simulations use real ambient temperature and non-participating load profiles
 
 ## Repository Guide
 
-The repository is organized around a small installable package plus executable research scripts. The package code lives under `src/tcl_safe_adapt/`, while scripts, input data, notebooks, and documentation figures stay in top-level folders so the project can be inspected without digging through experiment scratch space.
+The repository is organized around reusable source modules plus executable research scripts. The source code lives under `src/tcl_safe_adapt/`, while scripts, input data, notebooks, and documentation figures stay in top-level folders so the project can be inspected without digging through experiment scratch space.
 
 `src/tcl_safe_adapt/algorithms/` contains the safe adaptive control implementation and related constraint-construction utilities. This is the core modeling and optimization layer: it builds the aggregate TCL control problem, encodes voltage and line-flow constraints, and implements the policy-adaptation logic used by the controlled simulation.
 
@@ -56,35 +56,26 @@ The repository is organized around a small installable package plus executable r
 
 `src/tcl_safe_adapt/plotting/` contains reusable summary helpers for comparing controlled and uncontrolled runs. The curated figures in `docs/figures/` were generated from these research outputs and are included so readers can understand the case-study behavior without rerunning the full experiment.
 
-`src/tcl_safe_adapt/datasets/ieee123_csv/` contains the small feeder data files needed by the network loader. The distribution-network data comes from the 56-bus case used in [[1]](#ref-1). These files are intentionally bundled with the package because they are lightweight and necessary for the example workflows.
+`src/tcl_safe_adapt/datasets/ieee123_csv/` contains the small feeder data files needed by the network loader. The distribution-network data comes from the 56-bus case used in [[1]](#ref-1). These files are intentionally bundled with the repository because they are lightweight and necessary for the example workflows.
 
 `scripts/` contains command-line entry points. `inspect_ieee123.py` is a quick sanity check for the feeder loader, `run_controlled.py` runs the safe adaptive controller, and `run_uncontrolled.py` runs the thermostat-only baseline used for comparison.
 
-`configs/` contains example configuration files for experiment settings. The current scripts still expose many research parameters directly in code, but the config folder provides a place to move repeatable settings as the project evolves.
-
 `data/processed/` contains compact processed time-series inputs, including ambient-temperature and non-participating-load profiles derived from the OEDI/NREL end-use load profile dataset [[2]](#ref-2). Large generated simulation bundles are intentionally excluded from Git.
 
-`notebooks/` contains analysis notebooks used to inspect and compare simulation outputs. They are retained for transparency and exploratory review, while the reusable implementation lives in the package and scripts.
-
-Root-level project files provide the packaging and collaboration surface: `pyproject.toml` defines the installable package and dependencies, `CONTRIBUTING.md` gives lightweight contribution guidance, and `LICENSE` records the project license.
+`notebooks/` contains analysis notebooks used to inspect and compare simulation outputs. They are retained for transparency and exploratory review, while the reusable implementation lives in the source modules and scripts.
 
 The public repository intentionally excludes private manuscript source, large generated result bundles, cache files, and exploratory scratch code. Recreate generated outputs with the scripts or store them externally.
 
 ## Quickstart
 
+Use a Python environment with the scientific stack used by the simulations:
+
 ```bash
-python -m venv .venv
-.venv\Scripts\activate
-pip install -e ".[dev]"
+pip install numpy scipy cvxpy pandas matplotlib seaborn tqdm
 python scripts/inspect_ieee123.py
 ```
 
-If you are using an existing Conda environment that already provides the scientific stack (`numpy`, `scipy`, `cvxpy`, `pandas`, `matplotlib`, `seaborn`, `tqdm`), install only the local package to avoid rebuilding heavy dependencies:
-
-```bash
-pip install -e . --no-deps
-python scripts/inspect_ieee123.py
-```
+The scripts add `src/` to the Python path at runtime, so the repository does not need to be installed as a package before running the examples.
 
 ## Example Commands
 
@@ -113,7 +104,4 @@ Both simulation scripts write timestamped result bundles under `results/`. These
 <a id="ref-1"></a>[1] S. Bolognani and S. Zampieri, "On the existence and linear approximation of the power flow solution in power distribution networks," IEEE Transactions on Power Systems, vol. 31, no. 1, pp. 163-172, 2015.
 
 <a id="ref-2"></a>[2] E. Wilson, A. Parker, A. Fontanini, E. Present, J. Reyna, R. Adhikari, C. Bianchi, C. CaraDonna, M. Dahlhausen, J. Kim, A. LeBar, L. Liu, M. Praprost, P. White, L. Zhang, P. DeWitt, N. Merket, A. Speake, T. Hong, H. Li, N. Mims Frick, Z. Wang, A. Blair, H. Horsey, D. Roberts, K. Trenbath, O. Adekanye, E. Bonnema, R. El Kontar, J. Gonzalez, S. Horowitz, D. Jones, R. Muehleisen, S. Platthotam, M. Reynolds, J. Robertson, K. Sayers, and Q. Li, "End-use load profiles for the U.S. building stock," Open Energy Data Initiative (OEDI), National Renewable Energy Laboratory (NREL), 2021. doi: [10.25984/1876417](https://doi.org/10.25984/1876417). Accessed: 2026-06-10. [Online]. Available: [https://data.openei.org/submissions/4520](https://data.openei.org/submissions/4520).
-
-
-
 
